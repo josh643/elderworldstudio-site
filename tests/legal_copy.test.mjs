@@ -31,15 +31,20 @@ test("general ToS is not the SMS page", () => {
   assert.match(sms, /SMS Terms/);
 });
 
-test("DMCA, cookies, stores CCPA, merch waitlist", () => {
+test("DMCA, cookies, stores CCPA, merch store is live", () => {
   assert.match(read("dmca/index.html"), /DMCA-1083295/);
   assert.match(read("cookies/index.html"), /Turnstile/);
   const stores = read("stores-privacy/index.html");
   assert.match(stores, /Do Not Sell or Share/);
   assert.match(stores, /Fourthwall/);
   const merch = read("merch/index.html");
-  assert.match(merch, /not for sale yet/);
+  assert.match(merch, /Visit the store/);
+  assert.match(merch, /Available now/);
+  assert.match(merch, /fourthwall\.com/);
+  assert.doesNotMatch(merch, /not for sale yet/);
+  assert.doesNotMatch(merch, /Coming soon/);
   assert.match(merch, /Privacy/);
+  assert.match(merch, /800 N King Street, Suite 304-3191/);
 });
 
 test("no elderworldsstudio typo in generated pages", () => {
