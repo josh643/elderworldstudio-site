@@ -182,3 +182,4 @@ h2{color:var(--text)}
 .nav a.nav-cta:hover{color:#17120B}
 a:hover{color:#E8C277}
 ::selection{background:rgba(212,166,74,.35);color:#fff}
+.site-footer .wrap>div a{text-decoration:underline;text-underline-offset:3px}
