@@ -74,13 +74,17 @@ test.describe("site-wide repositioning", () => {
   test("homepage is repositioned and links to /build/", async ({ page }) => {
     await blockAds(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    await expect(page.locator("h1")).toHaveText(/AI websites, receptionists and shop systems for local businesses/i);
-    await expect(page).toHaveTitle(/Local Businesses/);
+    await expect(page.locator("h1")).toHaveText(/More customers/i);
+    await expect(page).toHaveTitle(/Memphis Small Businesses/);
     await expect(page.locator('a[href="build/index.html"]').first()).toBeVisible();
     const svc = await page.locator("#services").innerText();
-    for (const w of ["web builder", "POS", "Kiosk", "receptionist", "Asset packs", "Merch"]) {
+    for (const w of ["Websites", "AI Receptionists", "POS Systems", "Custom Apps", "web builder", "Kiosk", "$349", "$99"]) {
       expect(svc.toLowerCase()).toContain(w.toLowerCase());
     }
+    await expect(page.locator('.h-hero a[href="sms:+15016914020"]')).toBeVisible();
+    await expect(page.locator('a[href="tel:+15016914020"]').first()).toBeVisible();
+    await expect(page.locator('#quote form[action="/api/lead"] input[name="return_to"]')).toHaveValue("/demo/");
+    expect(await page.locator("#games").innerText()).toMatch(/Omnivael/);
     const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(ld["@graph"].map((x) => x["@type"])).toEqual(["Organization", "LocalBusiness"]);
     await expect(page.locator("#in-action h2")).toHaveText(/See it in action/i);
