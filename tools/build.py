@@ -30,7 +30,8 @@ def page(path, title, desc, body, canonical, current="", noindex=False, abs_urls
     P = "/" if abs_urls else "../" * depth
     nav = [("index.html", "Home", "home"), ("services/index.html", "Products", "products"),
            ("games/index.html", "Games", "games"), ("merch/index.html", "Merch", "merch"),
-           ("blog/index.html", "Blog", "blog"), ("contact/index.html", "Contact", "contact")]
+           ("blog/index.html", "Blog", "blog"), ("devlogs/index.html", "Devlogs", "devlogs"),
+           ("contact/index.html", "Contact", "contact")]
     navhtml = "".join(f'<a href="{P}{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in nav)
     navhtml += f'<a class="nav-cta" href="{P}demo/index.html"{" aria-current=\"page\"" if current == "demo" else ""}>Free demo</a>'
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow">'
