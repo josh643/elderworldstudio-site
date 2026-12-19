@@ -1,0 +1,220 @@
+/* Chronicle VR Devlog — scoped to body.chronicle. Site header/footer stay on the studio theme. */
+body.chronicle{
+  --c-bg:#100c08;
+  --c-panel:#1a140e;
+  --c-panel2:#241c12;
+  --c-line:rgba(212,160,23,.32);
+  --c-gold:#d4a017;
+  --c-gold2:#e8c36a;
+  --c-ink:#f4e6c8;
+  --c-muted:#c4b08a;
+  --c-soft:#ead9b2;
+  background:var(--c-bg);
+  color:var(--c-ink);
+}
+body.chronicle main h1,
+body.chronicle main h2,
+body.chronicle main h3{
+  font-family:Cinzel,Michroma,serif;
+  letter-spacing:.03em;
+}
+body.chronicle main h1{
+  background:linear-gradient(90deg,#f3d58a,var(--c-gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:none;
+}
+body.chronicle main h2{color:var(--c-gold2)}
+body.chronicle main a{color:var(--c-gold2)}
+body.chronicle main a:hover{color:#f6e2a8}
+body.chronicle .btn-primary{background:var(--c-gold);border-color:var(--c-gold);color:#1a1208}
+body.chronicle .btn-primary:hover{background:var(--c-gold2);border-color:var(--c-gold2);color:#1a1208}
+body.chronicle .btn-ghost{color:var(--c-gold2);border-color:var(--c-gold)}
+body.chronicle .btn-ghost:hover{background:rgba(212,160,23,.12)}
+body.chronicle .link{color:var(--c-gold2)}
+
+.chronicle-hero{
+  position:relative;
+  min-height:auto;
+  text-align:center;
+  padding:72px 0 56px;
+  background:
+    linear-gradient(180deg,rgba(16,12,8,.82),rgba(16,12,8,.88) 58%,rgba(16,12,8,.96) 88%,var(--c-bg)),
+    url(../../devlogs/chronicle/media/region-map.png) 55% 42%/cover no-repeat;
+}
+.chronicle-hero p{color:var(--c-soft);max-width:760px}
+.chronicle-kicker{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--c-gold2);
+  margin:0 0 12px;
+}
+.chronicle-badge{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:none;
+  color:#1a1208;
+  background:linear-gradient(90deg,var(--c-gold2),var(--c-gold));
+  border:0;
+  border-radius:999px;
+  padding:6px 14px;
+  margin:0 0 18px;
+}
+.chronicle-toc{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:8px;
+}
+.chronicle-toc a{
+  color:var(--c-soft);
+  text-decoration:none;
+  border:1px solid var(--c-line);
+  background:rgba(26,20,14,.72);
+  border-radius:999px;
+  padding:8px 14px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
+.chronicle-toc a:hover{border-color:var(--c-gold);color:var(--c-gold2)}
+
+.chronicle-entry{
+  background:var(--c-panel);
+  border:1px solid var(--c-line);
+  border-radius:16px;
+  padding:28px 26px 8px;
+  margin:0 0 28px;
+}
+.chronicle-entry .entry-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  align-items:center;
+  margin:0 0 14px;
+  color:var(--c-muted);
+  font-size:.95rem;
+}
+.chronicle-entry .entry-tags{display:flex;flex-wrap:wrap;gap:8px}
+.chronicle-tag{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--c-gold2);
+  border:1px solid var(--c-line);
+  border-radius:999px;
+  padding:3px 10px;
+}
+.chronicle-entry h2{margin:0 0 .5em;font-size:clamp(1.25rem,3.4vw,1.7rem)}
+.chronicle-entry p,
+.chronicle-entry li{color:var(--c-soft)}
+.chronicle-entry ul{padding-left:1.25em;margin:0 0 1em}
+.chronicle-entry li{margin:.35em 0}
+.chronicle-shot{
+  display:block;
+  margin:8px 0 20px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--c-line);
+  background:#0a0805;
+  text-decoration:none;
+}
+.chronicle-shot img{width:100%;height:auto;display:block}
+.chronicle-shot figcaption,
+.chronicle-shot .cap{
+  display:block;
+  padding:10px 12px 12px;
+  color:var(--c-muted);
+  font-size:.9rem;
+}
+.chronicle-note{
+  background:rgba(212,160,23,.08);
+  border:1px solid var(--c-line);
+  border-radius:12px;
+  padding:12px 16px;
+  color:var(--c-muted);
+  font-size:.95rem;
+}
+
+.chronicle-gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.chronicle-gallery a{
+  display:flex;
+  flex-direction:column;
+  background:var(--c-panel);
+  border:1px solid var(--c-line);
+  border-radius:14px;
+  overflow:hidden;
+  text-decoration:none;
+  color:inherit;
+  min-width:0;
+}
+.chronicle-gallery a:hover{border-color:var(--c-gold)}
+.chronicle-gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a0805}
+.chronicle-gallery a.preview img{object-fit:contain;aspect-ratio:4/5;background:#111}
+.chronicle-gallery figcaption,
+.chronicle-gallery .cap{
+  padding:10px 12px 14px;
+  color:var(--c-muted);
+  font-size:.88rem;
+}
+
+.roadmap-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.roadmap-col{
+  background:var(--c-panel);
+  border:1px solid var(--c-line);
+  border-radius:14px;
+  padding:20px 22px 8px;
+}
+.roadmap-col h3{color:var(--c-gold2);margin:0 0 .6em;font-size:1.05rem}
+.roadmap-col ul{padding-left:1.2em;margin:0 0 1em;color:var(--c-soft)}
+.roadmap-col.live{border-color:rgba(74,222,128,.4)}
+.roadmap-col.live h3{color:#86efac}
+
+.shot-lightbox{
+  width:min(1100px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);
+  max-height:calc(100vh - 24px);
+  padding:0;
+  border:1px solid var(--c-line);
+  border-radius:14px;
+  background:#0a0805;
+  color:var(--c-ink);
+  overflow:auto;
+}
+.shot-lightbox::backdrop{background:rgba(8,6,4,.86)}
+.shot-lightbox .lb-inner{padding:12px}
+.shot-lightbox img{width:100%;height:auto;display:block;border-radius:8px}
+.shot-lightbox figcaption{color:var(--c-muted);padding:10px 4px 4px;font-size:.95rem}
+.shot-lightbox .lb-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:8px;
+}
+.shot-lightbox button{
+  min-height:44px;
+  min-width:44px;
+  padding:8px 14px;
+  border-radius:10px;
+  border:1px solid var(--c-line);
+  background:var(--c-panel2);
+  color:var(--c-ink);
+  cursor:pointer;
+}
+.shot-lightbox button:hover{border-color:var(--c-gold);color:var(--c-gold2)}
+
+@media (max-width:560px){
+  .chronicle-hero{padding:48px 0 40px}
+  .chronicle-entry{padding:22px 16px 4px}
+}

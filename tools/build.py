@@ -30,7 +30,8 @@ def page(path, title, desc, body, canonical, current="", noindex=False, abs_urls
     P = "/" if abs_urls else "../" * depth
     nav = [("index.html", "Home", "home"), ("services/index.html", "Products", "products"),
            ("games/index.html", "Games", "games"), ("merch/index.html", "Merch", "merch"),
-           ("blog/index.html", "Blog", "blog"), ("contact/index.html", "Contact", "contact")]
+           ("blog/index.html", "Blog", "blog"), ("devlogs/index.html", "Devlogs", "devlogs"),
+           ("contact/index.html", "Contact", "contact")]
     navhtml = "".join(f'<a href="{P}{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a>' for h, t, k in nav)
     navhtml += f'<a class="nav-cta" href="{P}demo/index.html"{" aria-current=\"page\"" if current == "demo" else ""}>Free demo</a>'
     robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index,follow">'
@@ -45,6 +46,7 @@ def page(path, title, desc, body, canonical, current="", noindex=False, abs_urls
         f'<a href="{P}custom-software/index.html">Custom software</a>'
         f'<a href="{P}demo/index.html">Free demo</a>'
         f'<a href="{P}games/index.html">Games</a>'
+        f'<a href="{P}devlogs/index.html">Devlogs</a>'
         f'<a href="{P}testers/index.html">Testers</a>'
         f'<a href="{P}merch/index.html">Merch</a>'
         f'<a href="{P}contact/index.html">Contact</a>'
@@ -853,8 +855,18 @@ GAMES = f"""
  <div class="wrap">
   <div class="center"><h2>Bigger Games</h2></div>
   <div class="grid cards">
+   <article class="card game">
+    <div class="gmedia wide"><img src="{{P}}devlogs/chronicle/media/explore-local-map.png" alt="Chronicle VR local exploration map on Meta Quest" loading="lazy"></div>
+    <div class="body">
+     <span class="tag soon">Alpha v0.2.7 &middot; Meta Quest VR &amp; Android</span>
+     <h3>Chronicle VR</h3>
+     <p>An AI-driven, tabletop-inspired open-world RPG for Meta Quest and Android. Follow real screenshots from the current alpha in the Chronicle VR Devlog.</p>
+     <div class="actions"><a class="btn btn-primary" href="{{P}}devlogs/chronicle/index.html">Read the Chronicle VR Devlog</a></div>
+    </div>
+   </article>
 {_gcard("Omnivael: Wayfarer's Life", '<span class="tag soon">Early Access &middot; Coming to Steam</span>', "A living sandbox RPG where your legacy unfolds through trade, exploration, relationships and time itself, in a medieval frontier whose economy runs on its people.", "../omnivael.jpg", "wide", f'<a class="btn btn-primary" href="{STEAM_OMNI}" rel="noopener">View on Steam</a>', "Omnivael key art")}
 {_gcard("Chronicles of the Realm", '<span class="tag soon">Free &middot; Coming to Steam</span>', "A free first-person dungeon game set in the world of Omnivael. Take up sword and shield, survive wave after wave of slimes and goblins in a torch-lit cave, and pick a boon between waves.", "../chronicles-of-the-realm.jpg", "wide", f'<a class="btn btn-primary" href="{STEAM_COTR}" rel="noopener">View on Steam</a>', "Chronicles of the Realm: fighting slimes in a torch-lit cave arena")}
+{_gcard("Sylvholt", '<span class="tag soon">In development &middot; Meta Quest VR</span>', "A living medieval world of villages, roads, forests and kingdoms for Meta Quest, lived in your own full body. Follow its progress in the devlog.", None, "text", '<a class="btn btn-primary" href="https://sylvholt.pages.dev/" rel="noopener">Visit Sylvholt</a><a class="link" href="https://sylvholt.pages.dev/devlog/" rel="noopener">Devlog</a>')}
   </div>
  </div>
 </section>
@@ -867,7 +879,8 @@ GAMES = f"""
  </div>
 </section>
 """
-page("games/index.html", f"Games | {STUDIO}", f"Games by {STUDIO}: Astro Dodge and Star Wayfarer on Google Play, Omnivael and Chronicles of the Realm on Steam, and casual mobile games coming soon.", GAMES, "/games/", "games")
+page("games/index.html", f"Games | {STUDIO}", f"Games by {STUDIO}: Chronicle VR for Meta Quest and Android, Astro Dodge and Star Wayfarer on Google Play, Omnivael and Chronicles of the Realm on Steam, and casual mobile games coming soon.", GAMES, "/games/", "games")
+# Hand-maintained (do not clobber custom chrome): site/devlogs/index.html and site/devlogs/chronicle/
 # ---- Blog: posts are markdown files in content/blog/ (front matter + body) ----
 import html as _html, json as _json, re as _re
 BLOG_DIR = ROOT.parent / "content" / "blog"

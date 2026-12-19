@@ -31,7 +31,7 @@ test.describe("product routes", () => {
     }
   });
 
-  test("main nav includes Blog on every public page", async ({ page }) => {
+  test("main nav includes Blog and Devlogs on every public page", async ({ page }) => {
     const { PAGES } = require("./helpers");
     await blockAds(page);
     for (const pageInfo of PAGES) {
@@ -40,6 +40,10 @@ test.describe("product routes", () => {
       await expect(blog, pageInfo.path).toHaveCount(1);
       const href = await blog.getAttribute("href");
       expect(href, pageInfo.path).toMatch(/blog/);
+      const devlogs = page.locator('#site-nav a', { hasText: /^Devlogs$/ });
+      await expect(devlogs, pageInfo.path).toHaveCount(1);
+      const dHref = await devlogs.getAttribute("href");
+      expect(dHref, pageInfo.path).toMatch(/devlogs/);
     }
   });
 
