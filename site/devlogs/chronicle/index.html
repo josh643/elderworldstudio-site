@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronicle VR Devlog | Elder World Studio Inc</title>
+<meta name="description" content="Chronicle VR is an AI-driven, tabletop-inspired open-world RPG for Meta Quest VR and Android. Alpha v0.2.7 notes with real Quest screenshots: living skills, hidden roads, 2.5D maps, and the Story Keeper overlay.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://elderworldstudio.com/devlogs/chronicle/">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/brand/ews-mark.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png?v=4">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=4">
+<meta name="theme-color" content="#0A0614">
+<meta property="og:title" content="Chronicle VR Devlog | Elder World Studio Inc">
+<meta property="og:description" content="Chronicle VR is an AI-driven, tabletop-inspired open-world RPG for Meta Quest VR and Android. Alpha v0.2.7 notes with real Quest screenshots.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elder World Studio Inc">
+<meta property="og:url" content="https://elderworldstudio.com/devlogs/chronicle/">
+<meta property="og:image" content="https://elderworldstudio.com/devlogs/chronicle/media/region-map.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chronicle VR Devlog | Elder World Studio Inc">
+<meta name="twitter:description" content="Chronicle VR is an AI-driven, tabletop-inspired open-world RPG for Meta Quest VR and Android. Alpha v0.2.7 notes with real Quest screenshots.">
+<meta name="twitter:image" content="https://elderworldstudio.com/devlogs/chronicle/media/region-map.png">
+<link rel="preload" href="../../assets/fonts/michroma.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=8">
+<link rel="stylesheet" href="../../assets/css/chronicle.css?v=1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9120677014955697" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Chronicle VR Devlog","description":"Development notes for Chronicle VR, an AI-driven tabletop-inspired open-world RPG for Meta Quest VR and Android.","url":"https://elderworldstudio.com/devlogs/chronicle/","isPartOf":{"@type":"WebSite","name":"Elder World Studio Inc","url":"https://elderworldstudio.com/"},"hasPart":[{"@type":"BlogPosting","headline":"v0.2.7: Living Skills, Hidden Roads & Clean Packs","datePublished":"2026-12-19","url":"https://elderworldstudio.com/devlogs/chronicle/#devlog-3"},{"@type":"BlogPosting","headline":"v0.2.5–v0.2.6: Free-Roam 2.5D Local Maps & Floating Story Overlay","datePublished":"2026-12-18","url":"https://elderworldstudio.com/devlogs/chronicle/#devlog-2"},{"@type":"BlogPosting","headline":"v0.2.0–v0.2.4: Building Chronicle VR for Quest & Android","datePublished":"2026-12-16","url":"https://elderworldstudio.com/devlogs/chronicle/#devlog-1"}]}</script>
+</head>
+<body class="chronicle">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+ <div class="wrap">
+  <div class="header-bar">
+  <a class="brand" href="../../index.html"><img src="../../assets/img/brand/ews-mark.svg?v=4" width="36" height="36" alt=""><span>Elder World Studio Inc</span></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-text">Menu</span></button>
+  </div>
+  <nav id="site-nav" class="nav" aria-label="Main"><a href="../../index.html">Home</a><a href="../../services/index.html">Products</a><a href="../../games/index.html">Games</a><a href="../../merch/index.html">Merch</a><a href="../../blog/index.html">Blog</a><a href="../../devlogs/index.html" aria-current="page">Devlogs</a><a href="../../contact/index.html">Contact</a><a class="nav-cta" href="../../demo/index.html">Free demo</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="hero chronicle-hero">
+ <div class="wrap">
+  <p class="chronicle-kicker">Devlog</p>
+  <h1>Chronicle VR</h1>
+  <p>An AI-driven, tabletop-inspired open-world RPG for Meta Quest VR and Android mobile.</p>
+  <p class="chronicle-badge">Alpha v0.2.7 &middot; Meta Horizon Alpha &amp; Google Play Internal Testing</p>
+  <p>These notes cover what is actually in the current alpha, with captures taken from the Meta Quest build. Chronicle VR is not a public store release yet.</p>
+  <nav class="chronicle-toc" aria-label="On this page">
+   <a href="#devlog-3">Devlog #3 &middot; v0.2.7</a>
+   <a href="#devlog-2">Devlog #2 &middot; v0.2.5–v0.2.6</a>
+   <a href="#devlog-1">Devlog #1 &middot; v0.2.0–v0.2.4</a>
+   <a href="#gallery">Screenshot gallery</a>
+   <a href="#roadmap">Roadmap</a>
+  </nav>
+ </div>
+</section>
+
+<section class="block">
+ <div class="wrap" style="max-width:880px">
+  <p class="meta"><a class="link" href="../index.html">&larr; All Devlogs</a> &middot; <a class="link" href="../../games/index.html">Games</a></p>
+
+  <article class="chronicle-entry" id="devlog-3">
+   <div class="entry-meta">
+    <time datetime="2026-12-19">December 19, 2026</time>
+    <div class="entry-tags">
+     <span class="chronicle-tag">v0.2.7</span>
+     <span class="chronicle-tag">Skills</span>
+     <span class="chronicle-tag">Exploration</span>
+     <span class="chronicle-tag">Inventory</span>
+    </div>
+   </div>
+   <h2>Devlog #3 &mdash; v0.2.7: Living Skills, Hidden Roads &amp; Clean Packs</h2>
+   <p>This build is about making the world feel like it already has a life of its own, and making the pack stop fighting you when you pick things up.</p>
+   <h3>A canonical skill catalog, plus room to invent</h3>
+   <p>Chronicle VR now carries a <strong>114-skill canonical catalog across seven domains</strong>. Skills that used to show up under different names are merged as synonyms, so a bonus on one name is a bonus on the others. Those catalog skills grant <strong>real mechanical bonuses</strong> &mdash; not flavor text.</p>
+   <p>Outside that catalog, the world can still invent skills. New skills from play and narration are not capped at 114. They sit beside the canonical set instead of replacing it.</p>
+   <h3>Hidden villages, landmarks, and roads</h3>
+   <p>The regional map no longer pretends every stop is already known. Uncharted ground sits under a charcoal storm-mist. Villages, landmarks, and roads are <strong>seeded in the lore</strong> and uncovered through stories, rumors, and travel &mdash; not dropped in as a trail of filler stops.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/region-map.png" data-lightbox data-caption="Regional parchment map with dark fog-of-war. Known places such as Ironhearth Hall, Kestrel Gate Market, and Whispering Pines sit on charted roads; question marks mark ground still hidden in the mist. Capture from the Meta Quest alpha.">
+     <img src="media/region-map.png" width="1600" height="900" alt="Chronicle VR regional parchment map with fog of war around Ironhearth Hall and nearby landmarks" loading="lazy">
+     <span class="cap">Regional parchment map with dark fog-of-war discovery. Click to zoom.</span>
+    </a>
+   </figure>
+   <h3>A pack that stacks the way you expect</h3>
+   <p>Inventory names are normalized, and singular and plural forms of the same item now stack together. When you pick something up, a short toast shows the <strong>delta</strong> &mdash; what actually changed in the pack &mdash; instead of a silent count that you have to go hunting for.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/pack-gear.png" data-lightbox data-caption="Pack &amp; Gear on Meta Quest: equipped loadout on the left, stacked inventory on the right. Item art in this capture still uses placeholder icons while the Master Item Icon Library is in production.">
+     <img src="media/pack-gear.png" width="1600" height="900" alt="Chronicle VR Pack and Gear screen with equipped items and a stacked inventory grid" loading="lazy">
+     <span class="cap">Pack &amp; Gear with clean stacking. Placeholder icons in this capture; the painted library is still in production. Click to zoom.</span>
+    </a>
+   </figure>
+  </article>
+
+  <article class="chronicle-entry" id="devlog-2">
+   <div class="entry-meta">
+    <time datetime="2026-12-18">December 18, 2026</time>
+    <div class="entry-tags">
+     <span class="chronicle-tag">v0.2.5–v0.2.6</span>
+     <span class="chronicle-tag">Local maps</span>
+     <span class="chronicle-tag">Story Keeper</span>
+     <span class="chronicle-tag">NPCs</span>
+    </div>
+   </div>
+   <h2>Devlog #2 &mdash; v0.2.5–v0.2.6: Free-Roam 2.5D Local Maps &amp; Floating Story Overlay</h2>
+   <p>Before the region map can hide roads, you need a place you can actually walk. These builds put a 2.5D local map under your thumbs and a Story Keeper drawer that follows you from screen to screen.</p>
+   <h3>Thumbstick and tap-to-walk local maps</h3>
+   <p>Local exploration is a <strong>2.5D top-down walkable map</strong>. On Quest you steer with the thumbstick; on Android you can tap to walk. Terrain is cached in layers, so player-built structures composite onto cached ground without re-rendering the parts of the map that did not change.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/explore-local-map.png" data-lightbox data-caption="2.5D top-down walkable local map at Ironhearth Hall, captured on Meta Quest. Neighbors, doors, and a regional trail sit on the cached ground.">
+     <img src="media/explore-local-map.png" width="1600" height="900" alt="Chronicle VR 2.5D local exploration map of Ironhearth Hall on Meta Quest" loading="lazy">
+     <span class="cap">Walkable local map of Ironhearth Hall, captured on Meta Quest. Click to zoom.</span>
+    </a>
+   </figure>
+   <h3>A Story Keeper that stays out of the way</h3>
+   <p>Narration lives in a <strong>persistent, collapsible floating drawer</strong> that stays available on every screen. The narrator stays silent during movement and ordinary UI actions unless you speak to it. You can collapse the drawer, keep walking, and pull the story back when you want it.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/story-drawer.png" data-lightbox data-caption="Collapsible Story Keeper drawer over the local map. Do, Say, and Ask sit above the narrator lines; the map stays visible underneath.">
+     <img src="media/story-drawer.png" width="1600" height="900" alt="Chronicle VR Story Keeper narration drawer overlaid on the local exploration map" loading="lazy">
+     <span class="cap">Floating Story Keeper overlay on the local map. Click to zoom.</span>
+    </a>
+   </figure>
+   <h3>Faces on first meeting, talk in first person</h3>
+   <p>Each NPC gets a portrait generated the first time you meet them. Conversation is <strong>pure first-person, one-on-one</strong> &mdash; you talk to the person in front of you, not a party chat. This capture was taken while portraits were still painting in, which is how first meetings look before the image settles.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/npcs.png" data-lightbox data-caption="Characters roster with dynamically generated portraits. This capture shows generation still in progress on first meeting, not finished painted faces.">
+     <img src="media/npcs.png" width="1600" height="900" alt="Chronicle VR NPC roster with portraits still generating on first meeting" loading="lazy">
+     <span class="cap">NPC roster. Portraits generate on first meeting; this capture shows that in progress. Click to zoom.</span>
+    </a>
+   </figure>
+  </article>
+
+  <article class="chronicle-entry" id="devlog-1">
+   <div class="entry-meta">
+    <time datetime="2026-12-16">December 16, 2026</time>
+    <div class="entry-tags">
+     <span class="chronicle-tag">v0.2.0–v0.2.4</span>
+     <span class="chronicle-tag">Quest &amp; Android</span>
+     <span class="chronicle-tag">Ventures</span>
+     <span class="chronicle-tag">Item art</span>
+    </div>
+   </div>
+   <h2>Devlog #1 &mdash; v0.2.0–v0.2.4: Building Chronicle VR for Quest &amp; Android</h2>
+   <p>The first stretch of this alpha was getting one game to run as a Meta Quest VR build and as an Android mobile build, with the same world underneath both.</p>
+   <h3>One world, two devices</h3>
+   <p>Chronicle VR shares a <strong>cross-platform architecture</strong> between Meta Quest and Android. The same save, the same map, and the same people are meant to travel with you. That work is what made the later local-map and Story Keeper work possible on both form factors.</p>
+   <h3>A persistent Item Registry, and a local economy</h3>
+   <p>Items are no longer one-off names that vanish when you leave a screen. Each world keeps a <strong>persistent Item Registry</strong>, so a tempered broadsword in a customer order is the same kind of thing that can sit in your pack.</p>
+   <p><strong>Ventures</strong> is the local economy screen: treasury, daily profit, payroll, customer orders, hired staff, and upgrades for the business you are running. The capture below is Ironhearth Smithy &amp; Trading House in the current alpha.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/ventures.png" data-lightbox data-caption="Ventures screen for Ironhearth Smithy &amp; Trading House: treasury, profit, payroll, customer orders, hired staff, and business upgrades.">
+     <img src="media/ventures.png" width="1600" height="900" alt="Chronicle VR Ventures screen managing Ironhearth Smithy and Trading House" loading="lazy">
+     <span class="cap">Ventures: local economy, orders, staff, and upgrades. Click to zoom.</span>
+    </a>
+   </figure>
+   <h3>Starting the Master Item Icon Library</h3>
+   <p>Pack icons in the live alpha are still placeholders. In parallel we started a unified, hand-painted <strong>Master Item Icon Library</strong> so gear, materials, and food can share one look. That library is in production. It is not what you see in Pack yet.</p>
+   <figure>
+    <a class="chronicle-shot" href="media/master-icons-preview.png" data-lightbox data-caption="In-progress art-pipeline preview of the Master Item Icon Library. These painted icons are in production and are not the placeholders currently shown in Pack.">
+     <img src="media/master-icons-preview.png" width="1024" height="1390" alt="Early production preview sheet of hand-painted Chronicle VR item icons" loading="lazy">
+     <span class="cap">In-progress art-pipeline preview of the Master Item Icon Library &mdash; not in-game icons yet. Click to zoom.</span>
+    </a>
+   </figure>
+   <p class="chronicle-note">The sheet above is a production preview, not a claim that these icons are already shipping in the alpha inventory.</p>
+  </article>
+ </div>
+</section>
+
+<section class="block alt" id="gallery">
+ <div class="wrap">
+  <div class="center">
+   <h2>Screenshot gallery</h2>
+   <p class="lead">All seven captures on this page are from the current Chronicle VR work. Click any image to zoom.</p>
+  </div>
+  <div class="chronicle-gallery">
+   <a href="media/explore-local-map.png" data-lightbox data-caption="2.5D top-down walkable local exploration map at Ironhearth Hall, captured on Meta Quest.">
+    <img src="media/explore-local-map.png" width="1600" height="900" alt="Chronicle VR 2.5D local exploration map of Ironhearth Hall" loading="lazy">
+    <span class="cap">Local exploration map (Meta Quest)</span>
+   </a>
+   <a href="media/region-map.png" data-lightbox data-caption="Regional parchment map with dark fog-of-war. Hidden roads and landmarks stay in the mist until you uncover them.">
+    <img src="media/region-map.png" width="1600" height="900" alt="Chronicle VR regional parchment map with fog of war" loading="lazy">
+    <span class="cap">Regional map with fog-of-war</span>
+   </a>
+   <a href="media/ventures.png" data-lightbox data-caption="Ventures: local economy management for a smithy and trading house, including orders, staff, and upgrades.">
+    <img src="media/ventures.png" width="1600" height="900" alt="Chronicle VR Ventures economy screen" loading="lazy">
+    <span class="cap">Ventures &amp; local economy</span>
+   </a>
+   <a href="media/pack-gear.png" data-lightbox data-caption="Pack &amp; Gear inventory with equipped loadout and stacked items. Icons in this capture are still placeholders.">
+    <img src="media/pack-gear.png" width="1600" height="900" alt="Chronicle VR Pack and Gear inventory" loading="lazy">
+    <span class="cap">Pack &amp; Gear (placeholder icons)</span>
+   </a>
+   <a href="media/npcs.png" data-lightbox data-caption="Characters roster. Portraits generate dynamically on first meeting; this capture shows generation still in progress.">
+    <img src="media/npcs.png" width="1600" height="900" alt="Chronicle VR NPC roster with portraits generating" loading="lazy">
+    <span class="cap">NPC roster (portraits generating)</span>
+   </a>
+   <a href="media/story-drawer.png" data-lightbox data-caption="Collapsible floating Story Keeper narration drawer over the local map.">
+    <img src="media/story-drawer.png" width="1600" height="900" alt="Chronicle VR Story Keeper drawer overlay" loading="lazy">
+    <span class="cap">Story Keeper overlay</span>
+   </a>
+   <a class="preview" href="media/master-icons-preview.png" data-lightbox data-caption="In-progress art-pipeline preview of the unified hand-painted Master Item Icon Library currently in production. Not the icons shown in Pack.">
+    <img src="media/master-icons-preview.png" width="1024" height="1390" alt="In-progress Master Item Icon Library preview sheet" loading="lazy">
+    <span class="cap">Master Item Icon Library preview (in production)</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="roadmap">
+ <div class="wrap">
+  <div class="center">
+   <h2>Public roadmap</h2>
+   <p class="lead">A split between what you can play in Alpha v0.2.7, what is on the desk now, and what is still ahead. Upcoming items are not in the current builds.</p>
+  </div>
+  <div class="roadmap-grid">
+   <div class="roadmap-col live">
+    <h3>Live in Alpha (v0.2.7)</h3>
+    <ul>
+     <li>Meta Quest VR and Android mobile alpha builds</li>
+     <li>2.5D local maps with thumbstick and tap-to-walk</li>
+     <li>Regional map with lore-seeded fog-of-war discovery</li>
+     <li>114-skill canonical catalog across seven domains, plus open invented skills</li>
+     <li>Ventures local economy</li>
+     <li>Persistent per-world Item Registry and stacked packs</li>
+     <li>Floating Story Keeper drawer</li>
+     <li>First-meeting NPC portraits and first-person 1-on-1 talk</li>
+    </ul>
+   </div>
+   <div class="roadmap-col">
+    <h3>In progress</h3>
+    <ul>
+     <li>Master Item Icon Library of 200+ hand-painted icons</li>
+     <li>Master Map &amp; Exploration Zone Library</li>
+    </ul>
+   </div>
+   <div class="roadmap-col">
+    <h3>Upcoming</h3>
+    <ul>
+     <li>Expanded Quest and Android playtesting</li>
+     <li>Deeper co-op relay adventures</li>
+    </ul>
+   </div>
+  </div>
+  <p class="center" style="margin-top:28px"><a class="btn btn-primary" href="../index.html">Back to Devlogs</a> <a class="btn btn-ghost" href="../../games/index.html">See all games</a></p>
+ </div>
+</section>
+
+</main>
+<dialog id="shot-lightbox" class="shot-lightbox" aria-label="Screenshot viewer">
+ <div class="lb-inner">
+  <figure>
+   <img data-lb-img alt="" width="1600" height="900" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+   <figcaption data-lb-cap></figcaption>
+  </figure>
+  <div class="lb-bar">
+   <button type="button" data-lb-prev>Previous</button>
+   <button type="button" data-lb-close>Close</button>
+   <button type="button" data-lb-next>Next</button>
+  </div>
+ </div>
+</dialog>
+<footer class="site-footer">
+ <div class="wrap">
+  <div>&copy; 2026 Elder World Studio Inc. All rights reserved.<br>800 N King Street, Suite 304-3191, Wilmington, DE 19801<br>Commercial email: legal@elderworldstudio.com. <a href="mailto:legal@elderworldstudio.com?subject=Unsubscribe">Unsubscribe</a></div>
+  <nav aria-label="Footer"><a href="../../services/index.html">Products</a><a href="../../pos/index.html">Elder POS</a><a href="../../kiosk/index.html">Kiosk OS</a><a href="../../websites/index.html">Websites</a><a href="../../build/index.html">Web builder</a><a href="../../ai-receptionist/index.html">AI receptionist</a><a href="../../agent-os/index.html">Agent OS</a><a href="../../custom-software/index.html">Custom software</a><a href="../../demo/index.html">Free demo</a><a href="../../games/index.html">Games</a><a href="../../devlogs/index.html">Devlogs</a><a href="../../testers/index.html">Testers</a><a href="../../merch/index.html">Merch</a><a href="../../careers/index.html">Careers</a><a href="../../contact/index.html">Contact</a><a href="../../terms/index.html">Terms</a><a href="../../sms-terms/index.html">SMS Terms</a><a href="../../privacy-policy/index.html">Privacy Policy</a><a href="../../cookies/index.html">Cookies</a><a href="../../dmca/index.html">DMCA</a><a href="../../stores-privacy/index.html">Stores &amp; CCPA</a><a href="mailto:legal@elderworldstudio.com">legal@elderworldstudio.com</a></nav>
+ </div>
+</footer>
+<script src="../../assets/js/nav.js?v=1" defer></script>
+<script src="../../assets/js/chronicle.js?v=1" defer></script>
+<noscript><style>@media (max-width:899px){.nav{display:flex!important;flex-direction:column;width:100%}.nav-toggle{display:none!important}}</style></noscript>
+</body>
+</html>
